@@ -1,28 +1,27 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-
-
-declare var FB: any;
+import { TinderService } from '../services/tinder.service';
 
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html'
 })
 export class LoginComponent {
-    constructor(private router: Router){
+
+
+    constructor(private service: TinderService) {
+
     }
 
-    public onLoginClick(){
-        // this.router.navigate(['./home']);
-        FB.getLoginStatus((response) => {
-            if (response.status === 'connected') {
-                this.router.navigate(['./home']);
-            }
-            else {
-                FB.login((loginResponse)=>{
-                    this.router.navigate(['./home']);
-                });
-            }
-        });
+    /*getFacebookToken() {
+        this.service.getFacebookToken().subscribe(data => {
+            console.log(data);
+        })
+    }*/
+
+    facebookLogin() {
+        this.service.facebookLogin("YOUR_FACEBOOK_TOKEN_HERE", "100000954286974").subscribe(data => {
+            console.log(data);
+        })
     }
 }
