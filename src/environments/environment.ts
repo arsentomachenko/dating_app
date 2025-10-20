@@ -4,5 +4,9 @@
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  userToken: '',  // Add your user token here
+  userId: '',  // Add your user ID here
+  tinderAuthToken: '',  // Add your Tinder auth token here
+  xAuth: ''  // Add your X-Auth token here
 };

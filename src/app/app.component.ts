@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { TinderService } from './services/tinder.service';
+import { environment } from '../environments/environment';
 
-
-const USER_TOKEN = "YOUR_USER_TOKEN_HERE";
-const USER_ID = "100000954286974";
-const TINDER_AUTH_TOKEN = "YOUR_TINDER_AUTH_TOKEN_HERE"; 
-const X_AUTH = "YOUR_X_AUTH_TOKEN_HERE";
+const USER_TOKEN = environment.userToken;
+const USER_ID = environment.userId;
+const TINDER_AUTH_TOKEN = environment.tinderAuthToken; 
+const X_AUTH = environment.xAuth;
 
 @Component({
   selector: 'app-root',
